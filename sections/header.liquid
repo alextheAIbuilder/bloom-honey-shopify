@@ -1,0 +1,52 @@
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">
+      {%- if section.settings.logo -%}
+        <a href="/">
+          <img src="{{ section.settings.logo | image_url: height: 96 }}" alt="{{ shop.name | escape }}" height="48">
+        </a>
+      {%- else -%}
+        <a href="/">Bloom <span class="logo-accent">&</span> Honey</a>
+      {%- endif -%}
+    </div>
+
+    <nav class="header-nav" role="navigation">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="header-icons">
+      <a href="/search" aria-label="Search">{% render 'icon-search' %}</a>
+      <a href="/cart" aria-label="Cart ({{ cart.item_count }})">
+        {% render 'icon-cart' %}
+        {%- if cart.item_count > 0 -%}
+          <span class="cart-count">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+      <button class="mobile-toggle" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

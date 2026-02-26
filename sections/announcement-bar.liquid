@@ -1,0 +1,16 @@
+{%- if settings.announcement_enabled and settings.announcement_text != blank -%}
+  <div class="announcement-bar">
+    {%- if settings.announcement_link -%}
+      <a href="{{ settings.announcement_link }}">{{ settings.announcement_text }}</a>
+    {%- else -%}
+      <p>{{ settings.announcement_text }}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "class": "announcement-bar-section"
+}
+{% endschema %}

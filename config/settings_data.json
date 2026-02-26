@@ -1,0 +1,12 @@
+{
+  "current": {
+    "color_primary": "#2D5016",
+    "color_secondary": "#C8963E",
+    "color_accent": "#F5ECD7",
+    "color_bg": "#FDFBF5",
+    "color_text": "#2A2A2A",
+    "color_text_light": "#6B6B6B",
+    "announcement_enabled": true,
+    "announcement_text": "🌿 Free shipping on orders over $75 — naturally beautiful, delivered to your door"
+  }
+}

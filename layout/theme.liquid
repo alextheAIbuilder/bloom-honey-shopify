@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>
+    {%- if page_title -%}{{ page_title }} — {{ shop.name }}{%- else -%}{{ shop.name }}{%- endif -%}
+  </title>
+
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  {% render 'meta-tags' %}
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+  {{ content_for_header }}
+
+  {%- liquid
+    assign font_heading = settings.font_heading
+    assign font_body = settings.font_body
+  -%}
+
+  <style>
+    {{ font_heading | font_face: font_display: 'swap' }}
+    {{ font_body | font_face: font_display: 'swap' }}
+
+    :root {
+      --font-heading: {{ font_heading.family }}, {{ font_heading.fallback_families }};
+      --font-body: {{ font_body.family }}, {{ font_body.fallback_families }};
+      --font-heading-weight: {{ font_heading.weight }};
+
+      --color-primary: {{ settings.color_primary }};
+      --color-secondary: {{ settings.color_secondary }};
+      --color-accent: {{ settings.color_accent }};
+      --color-bg: {{ settings.color_bg }};
+      --color-text: {{ settings.color_text }};
+      --color-text-light: {{ settings.color_text_light }};
+    }
+  </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <script>document.documentElement.className += ' js';</script>
+</head>
+
+<body class="template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  {% sections 'header-group' %}
+
+  <main id="main-content" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {{ 'theme.js' | asset_url | script_tag }}
+</body>
+</html>

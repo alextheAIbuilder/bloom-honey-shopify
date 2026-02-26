@@ -1,0 +1,48 @@
+{% comment %}
+  Renders a product card
+  Accepts:
+    - product: {Object} Shopify product
+{% endcomment %}
+
+<article class="product-card">
+  <a href="{{ product.url }}">
+    <div class="product-card__image">
+      {%- if product.compare_at_price > product.price -%}
+        <span class="product-card__badge">Sale</span>
+      {%- elsif product.tags contains 'new' -%}
+        <span class="product-card__badge">New</span>
+      {%- elsif product.tags contains 'bestseller' -%}
+        <span class="product-card__badge" style="background: var(--color-primary)">Bestseller</span>
+      {%- endif -%}
+
+      {%- if product.featured_image -%}
+        <img
+          src="{{ product.featured_image | image_url: width: 600 }}"
+          alt="{{ product.featured_image.alt | default: product.title | escape }}"
+          width="600"
+          height="600"
+          loading="lazy"
+        >
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+
+      <div class="product-card__quick-add">
+        <span class="btn btn--primary" style="min-width: 140px; font-size: 0.8rem; padding: 0.6rem 1.25rem;">Quick View</span>
+      </div>
+    </div>
+
+    <div class="product-card__info">
+      {%- if product.vendor -%}
+        <p class="product-card__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+      <h4 class="product-card__title">{{ product.title }}</h4>
+      <p class="product-card__price">
+        {{ product.price | money }}
+        {%- if product.compare_at_price > product.price -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+      </p>
+    </div>
+  </a>
+</article>
